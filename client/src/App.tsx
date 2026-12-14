@@ -4,7 +4,7 @@ function App() {
   return (
     <main className="container">
       <h1>URL Shortener</h1>
-      <p>Under construction</p>
+      <p>Under construction - Coming soon !</p>
     </main>
   );
 }

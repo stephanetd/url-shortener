@@ -2,6 +2,8 @@
 
 A lightweight, cloud-hosted URL shortening service built with the MERN stack. The application transforms long URLs into short, shareable links while demonstrating full-stack development, REST API design, database modeling, containerization, automated testing, and continuous deployment.
 
+Current link: [URL](https://url-shortener-88na.onrender.com/)
+
 - [1. Requirements](#1-requirements)
 - [2. Architecture](#2-architecture)
 - [3. Database Design](#3-database-design)
