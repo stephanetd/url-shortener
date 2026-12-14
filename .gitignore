@@ -1,3 +1,10 @@
+# Mac
+._*
+
+# Env
+.env
+.env.example
+
 # Logs
 logs
 *.log
