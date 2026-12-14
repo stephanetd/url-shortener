@@ -45,14 +45,14 @@ The application follows a three-tier architecture using the MERN stack.
 
 ### 2.1 System Overview
 
-![Diagram](architecture.png)
+![Diagram](client/public/architecture.png)
 
 The React frontend and Express backend are deployed together as a single Docker container to minimize infrastructure costs and operational complexity.
 
 ### 2.2 Repository Structure
 
 A simple monorepo to avoid overcomplicating the project.
-![Project-Structure](repository-structure.png)
+![Project-Structure](client/public/repository-structure.png)
 
 ### 2.3 API Endpoints
 
