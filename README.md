@@ -49,7 +49,12 @@ The application follows a three-tier architecture using the MERN stack.
 
 The React frontend and Express backend are deployed together as a single Docker container to minimize infrastructure costs and operational complexity.
 
-### 2.2 API Endpoints
+### 2.2 Repository Structure
+
+A simple monorepo to avoid overcomplicating the project.
+![Project-Structure](repository-structure.png)
+
+### 2.3 API Endpoints
 
 | **Method** | **Endpoint** | **Description** | **Response** |
 | ---------- | ------------ | --------------- | ------------ |
@@ -75,7 +80,7 @@ Example response:
 }
 ```
 
-### 2.3 Deployment Strategy
+### 2.4 Deployment Strategy
 
 - Deploy a minimal working application at the beginning of development.
 - Incrementally introduce features through small, tested changes.
