@@ -1,6 +1,6 @@
 # URL Shortener — Development Journal
 
-## Milestone [01] — [Project Initialization & Frontend Deployment.]
+## Milestone 01 — Project Initialization & Frontend Deployment
 
 **Completed:** 2026-12-14
 **Goal:** Create public GitHub monorepo; scaffold React/Vitefrontend; put a plain "URL Shortener — underconstruction" page on Render Static Site.
