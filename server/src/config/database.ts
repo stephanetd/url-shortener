@@ -12,13 +12,12 @@ export async function connectDatabase(): Promise<void> {
   await mongoose.connect(uri, {
     maxPoolSize: 10,
     serverSelectionTimeoutMS: 10000,
+    dbName: 'url-shortener-db',
   });
 
-  console.log('MongoDB connected');
 }
 
 export async function disconnectDatabase(): Promise<void> {
   console.log('Disconnecting from MongoDB...');
   await mongoose.disconnect();
-  console.log('MongoDB disconnected');
 }
