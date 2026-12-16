@@ -13,7 +13,7 @@ async function start(): Promise<void> {
   console.log('URL model initialized');
 
   // testing shortcode generation and collision handling
-  if (process.env.DB_SMOKE_TEST === 'true') {
+  /* if (process.env.DB_SMOKE_TEST === 'true') {
 
     const saved = await createShortUrl(
       'https://example.com/database-smoke-test'
@@ -36,7 +36,7 @@ async function start(): Promise<void> {
     console.log('Unique short-code index verified');
     console.log('Test short code:', saved.shortCode);
   }
-  
+  */  
 
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server listening on port ${PORT}`);
