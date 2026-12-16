@@ -36,8 +36,8 @@ async function start(): Promise<void> {
 
 start().catch((error: unknown) => {
   console.error(
-    'Server startup failed:',
-    error instanceof Error ? error.name : 'Unknown error'
+    'Server startup failed\n',
+    error instanceof Error ? error.message : 'Unknown error'
   );
 
   process.exit(1);
