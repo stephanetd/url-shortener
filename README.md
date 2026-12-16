@@ -98,7 +98,7 @@ MongoDB stores URL mappings in a single collection named `urls`.
 | --------- | -------- | --------------- |
 | _id | ObjectId | Primary identifier |
 | originalUrl | String | Required |
-| code | String | Required, unique |
+| shortCode | String | Required, unique |
 | createdAt | Date | Required, defaults to current date |
 
 Example document:

@@ -19,7 +19,8 @@
 
 ### Challenges & Solutions
 
-- [Document actual challenges encountered, if any.]
+- Adopted native ECMAScript Modules (ESM) to maintain consistency across the MERN monorepo, improve compatibility with modern libraries, and align with JavaScript standards.
+- Configured TypeScript with NodeNext to ensure compatibility with the Node.js production runtime.
 
 ### Key Takeaways
 
@@ -30,7 +31,7 @@
 ### Verification
 
 - Local TypeScript build and Docker container tested.
-- Public health endpoint: [Backend URL]/health
+- Public health endpoint: [serverURL/health](https://url-shortener-api-31uj.onrender.com/health)
 
 ### Next Milestone
 
