@@ -18,5 +18,7 @@ export async function connectDatabase(): Promise<void> {
 }
 
 export async function disconnectDatabase(): Promise<void> {
+  console.log('Disconnecting from MongoDB...');
   await mongoose.disconnect();
+  console.log('MongoDB disconnected');
 }

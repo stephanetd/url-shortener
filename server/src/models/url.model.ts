@@ -1,4 +1,4 @@
-import { Schema } from 'mongoose';
+import { Schema, model } from 'mongoose';
 
 export const urlSchema = new Schema(
     {
@@ -38,3 +38,10 @@ export const urlSchema = new Schema(
         versionKey: false,
     }
 );
+
+urlSchema.index(
+    { shortCode: 1 }, 
+    { unique: true }
+);
+
+export const Url = model('Url', urlSchema);
