@@ -19,13 +19,13 @@ app.get('/health', (_req, res) => {
     });
 });
 
-app.post('/api/urls', urlRoutes);
+app.use('/api/urls', urlRoutes);
 
 /** Middleware for handling 404 and other errors */
 app.use((_req, res) => {
     res.status(404).json({
         error: {
-            message: 'Route Not Found', 
+            message: 'ERROR 404: Route Not Found', 
         },
     });
 });
