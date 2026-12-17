@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose';
+import { isValidUrl, MAX_URL_LENGTH } from '../utils/validateUrl.js';
 
 export const urlSchema = new Schema(
     {
@@ -6,21 +7,10 @@ export const urlSchema = new Schema(
             type:String,
             required: true,
             trim: true,
-            maxLength: 2048,
+            maxLength: MAX_URL_LENGTH,
             validate: {
-                validator: (value: string): boolean => {
-                    try {
-                        const url = new URL(value);
-                        return (
-                            ['http:', 'https:'].includes(url.protocol) &&
-                            !url.username &&
-                            !url.password
-                        )
-                    } catch {
-                        return false;
-                    }
-                },
-                message: 'Invalid HTTP or HTTPS URL',
+                validator: isValidUrl,
+                message: 'Invalid URL format. Please provide a valid HTTP or HTTPS URL.',
             }
         },
         shortCode: {
