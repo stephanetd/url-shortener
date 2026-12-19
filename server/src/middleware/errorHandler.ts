@@ -1,30 +1,53 @@
-import type { ErrorRequestHandler } from 'express';
+import type {
+  Request,
+  Response,
+  NextFunction
+} from 'express';
 
-export const errorHandler: ErrorRequestHandler = ( err,_req,res,next) => {
+import { ValidationError } from '../errors/ValidationError.js';
+import { ServiceUnavailableError } from '../errors/ServiceUnavailableError.js';
+import { NotFoundError } from '../errors/NotFoundError.js';
+import { ConflictError } from '../errors/ConflictError.js';
+
+export function errorHandler(
+  err: unknown,
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void {
   if (res.headersSent) {
-    next(err);
-    return;
+    return next(err);
   }
 
-  const candidate = err.status ?? err.statusCode;
+  let statusCode = 500;
+  let message = 'Internal Server Error';
 
-  const status =
-    Number.isInteger(candidate) &&
-    candidate >= 400 &&
-    candidate <= 599
-      ? candidate
-      : 500;
+  if (err instanceof ValidationError) {
+    statusCode = 400;
+    message = err.message;
 
-  console.error(err);
+  } 
+  if (err instanceof NotFoundError) {
+    statusCode = 404;
+    message = err.message;
+  }
+  if (err instanceof ServiceUnavailableError) {
+    statusCode = 503;
+    message = err.message;
+  }
 
-  res.status(status).json({
+  if (err instanceof ConflictError) {
+    statusCode = 409;
+    message = err.message;
+  }
+
+  if (statusCode >= 500) {
+    console.error(err);
+  }
+
+  res.status(statusCode).json({
     error: {
-      message:
-        status >= 500
-          ? 'Internal server error'
-          : status === 400
-            ? 'Bad request'
-            : 'Request failed',
-    },
+      message
+    }
   });
-};
+}
