@@ -27,9 +27,4 @@ export const urlSchema = new Schema(
     }
 );
 
-urlSchema.index(
-    { shortCode: 1 }, 
-    { unique: true }
-);
-
 export const Url = model('Url', urlSchema);

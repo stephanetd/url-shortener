@@ -2,29 +2,38 @@ import mongoose from 'mongoose';
 import { Url } from '../models/url.model.js';
 import { generateShortCode } from '../utils/generateShortCode.js';
 
-const MAX_RETRIES = 5;
+import { ServiceUnavailableError } from '../errors/ServiceUnavailableError.js';
+
+const MAX_ATTEMPTS = 5;
+
+const isShortCodeCollision = (error: unknown): boolean => {
+  if (typeof error !== 'object' || error === null) {
+    return false;
+  }
+
+  return error instanceof mongoose.mongo.MongoServerError &&
+        error.code === 11000 &&
+         error.keyPattern?.shortCode === 1;
+}
 
 export async function createShortUrl(
   originalUrl: string,
   generateCode: () => string = generateShortCode) {
-  for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     try {
       return await Url.create({
         originalUrl,
         shortCode: generateCode(),
       });
     } catch (error) {
-      const isCollision =
-        error instanceof mongoose.mongo.MongoServerError &&
-        error.code === 11000 &&
-        error.keyPattern?.shortCode === 1;
-
-      if (!isCollision) {
+      if (!isShortCodeCollision(error)) {
         throw error;
       }
     }
   }
 
-  throw new Error('Unable to generate a unique short code');
+  throw new ServiceUnavailableError(
+    'Unable to allocate a unique short code'
+  );
 }
 
