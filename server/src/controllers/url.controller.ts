@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import * as urlService from '../services/url.service.js';
-import { isValidUrl } from '../validators/url.validator.js';
 import { publicBaseUrl } from '../config/env.js';
 
 interface CreateUrlBody {
@@ -20,4 +19,3 @@ export async function createUrl(
     shortUrl: new URL(`/${url.shortCode}`, publicBaseUrl).href
   });
 }
-

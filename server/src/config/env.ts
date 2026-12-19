@@ -1,9 +1,9 @@
-const configuredBaseUrl = process.env.PUBLIC_BASE_URL;
+const configuredBaseUrl = process.env.NODE_ENV === 'production' ? 
+                        process.env.PUBLIC_BASE_URL : 
+                        `http://localhost:${process.env.PORT}`
 
-if (configuredBaseUrl && process.env.NODE_ENV !== 'production') {
-    throw new Error ('PUBLIC_BASE_URL is required in production environment');
+if (!configuredBaseUrl) {
+    throw new Error("ERROR! PUBLIC_BASE_URL (dev or prod env) is required!")
 }
 
-export const publicBaseUrl = new URL(
-    configuredBaseUrl ?? 'http://localhost:3000'
-);
+export const publicBaseUrl = new URL(configuredBaseUrl);
