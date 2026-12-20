@@ -16,8 +16,15 @@ const isShortCodeCollision = (error: unknown): boolean => {
          error.keyPattern?.shortCode === 1;
 }
 
-function collision(): string {
-  return "3Cx310"
+export async function getOriginalUrl(
+  shortCode: string
+): Promise<string | null> {
+  const url = await Url
+    .findOne({ shortCode }) // Retrive a matching document
+    .select('originalUrl -_id') //  Retrieve only the necessary fields
+    .lean(); // Return a plain JSON object without Mongoose document hydration
+
+  return url?.originalUrl ?? null; //  ?? null ->  Explicitly represents a missing URL
 }
 
 export async function createShortUrl(
