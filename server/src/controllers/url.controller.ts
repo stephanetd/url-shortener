@@ -15,7 +15,8 @@ export async function createUrl(
   const url = await urlService.createShortUrl(originalUrl);
 
   res.status(201).json({
-    ...url,
+    originalUrl: url.originalUrl,
+    shortCode: url.shortCode,
     shortUrl: new URL(`/${url.shortCode}`, publicBaseUrl).href
   });
 }

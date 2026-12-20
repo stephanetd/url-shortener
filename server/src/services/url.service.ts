@@ -16,10 +16,15 @@ const isShortCodeCollision = (error: unknown): boolean => {
          error.keyPattern?.shortCode === 1;
 }
 
+function collision(): string {
+  return "3Cx310"
+}
+
 export async function createShortUrl(
   originalUrl: string,
   generateCode: () => string = generateShortCode) {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+
     try {
       return await Url.create({
         originalUrl,

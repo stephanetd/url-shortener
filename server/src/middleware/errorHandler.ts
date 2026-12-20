@@ -20,25 +20,30 @@ export function errorHandler(
   }
 
   let statusCode = 500;
-  let message = 'Internal Server Error';
+  let message = 'Database Operation fails';
+  let name = 'Internal Server Error';
 
   if (err instanceof ValidationError) {
     statusCode = 400;
     message = err.message;
+    name = err.name
 
   } 
   if (err instanceof NotFoundError) {
     statusCode = 404;
     message = err.message;
+    name = err.name
   }
   if (err instanceof ServiceUnavailableError) {
     statusCode = 503;
     message = err.message;
+    name = err.name
   }
 
   if (err instanceof ConflictError) {
     statusCode = 409;
     message = err.message;
+    name = err.name
   }
 
   if (statusCode >= 500) {
@@ -47,6 +52,7 @@ export function errorHandler(
 
   res.status(statusCode).json({
     error: {
+      name,
       message
     }
   });
