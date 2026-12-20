@@ -109,10 +109,10 @@ describe.skip('GET /:shortCode', () => {
     });
 });
 
-describe('GET /health', () => {
+describe('GET /healthz', () => {
     it('should report a healthy application', async () => {
         const response = await request(app)
-            .get('/health')
+            .get('/healthz')
             .expect(200);
 
             assert.equal(response.body.status, 'ok');

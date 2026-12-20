@@ -62,7 +62,7 @@ A simple monorepo to avoid overcomplicating the project.
 | ---------- | ------------ | --------------- | ------------ |
 | `POST` | `/api/urls` | Create a shortened URL. | `201` with code and short URL |
 | `GET` | `/:shortCode` | Redirect to the original URL. | `302 Location: originalrl` |
-| `GET` | `/health` | Deployment/Application health check. | `200 { "status": "ok" }` |
+| `GET` | `/healthz` | Deployment/Application health check. | `200 { "status": "ok" }` |
 
 Example creation request:
 

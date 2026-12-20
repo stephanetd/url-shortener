@@ -2,6 +2,7 @@ import express from 'express';
 import { errorHandler } from './middleware/errorHandler.js';
 import mongoose from 'mongoose';
 import urlRouter from './route/url.route.js';
+import redirectRouter from './route/redirect.route.js'
 
 const app = express();
 
@@ -10,7 +11,7 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '10kb' }));
 
 /** API endpoints */
-app.get('/health', (_req, res) => {
+app.get('/healthz', (_req, res) => {
     const isConnected = mongoose.connection.readyState === 1;
 
     res.status(isConnected ? 200 : 503).json ({
@@ -20,6 +21,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/api/urls', urlRouter);
+app.use(redirectRouter);
 
 /** Middleware for handling errors */
 app.use(errorHandler);
