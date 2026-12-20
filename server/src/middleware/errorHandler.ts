@@ -49,6 +49,17 @@ export function errorHandler(
   if (statusCode >= 500) {
     console.error(err);
   }
+  if (err instanceof Error && 'type' in err) {
+
+    if (err.type === 'entity.too.large') {
+      statusCode = 413;
+      message = 'Payload Too Large';
+
+    } else if (err.type === 'entity.parse.failed') {
+      statusCode = 400;
+      message = 'Invalid JSON body';
+    }
+  }
 
   res.status(statusCode).json({
     error: {

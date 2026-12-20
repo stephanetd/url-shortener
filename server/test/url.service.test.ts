@@ -37,14 +37,14 @@ describe('URL service — collision handling', () => {
   it('should fail after exhausting all attempts', async () => {
     await Url.create({
       originalUrl: 'https://test.com',
-      shortCode: 'aB3xK9',
+      shortCode: 'SQU4kj',
     });
 
     let attempts = 0;
 
     const generateCode = () => {
       attempts++;
-      return 'aB3xK9';
+      return 'SQU4kj';
     };
 
     await assert.rejects(
@@ -52,7 +52,7 @@ describe('URL service — collision handling', () => {
         'https://test.org',
         generateCode
       ),
-      /Unable to generate a unique short code/
+      /Service Unavailable Error: Unable to allocate a unique short code/
     );
 
     assert.equal(attempts, 5);

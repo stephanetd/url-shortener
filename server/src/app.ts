@@ -7,7 +7,7 @@ const app = express();
 
 app.disable('x-powered-by');
 
-app.use(express.json({ limit: '10KB' }));
+app.use(express.json({ limit: '10kb' }));
 
 /** API endpoints */
 app.get('/health', (_req, res) => {
