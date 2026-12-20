@@ -1,10 +1,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
-
+import { Url } from '../src/models/url.model.js';
 import { setupTestDatabase } from './helpers/database.js';
 import app from '../src/app.js';
-import { Url } from '../src/models/url.model.js';
 
 setupTestDatabase(); // Before running tests, set up the test database
 
