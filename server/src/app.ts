@@ -7,12 +7,17 @@ import urlRouter from './route/url.route.js';
 import redirectRouter from './route/redirect.route.js'
 
 const app = express();
+const clientOrigin = process.env.CLIENT_ORIGIN;
+
+if (!clientOrigin) {
+  throw new Error('CLIENT_ORIGIN is required');
+}
 
 app.use(helmet());
 
 app.use('/api/urls', cors({
-    origin: [`${process.env.CLIENT_ORIGIN}`, "http://localhost:5173"],
-    methods: ['POST', 'GET'],
+    origin: [clientOrigin, "http://localhost:5173"],
+    methods: ['POST'],
     allowedHeaders: ['Content-type']
     })
 );
