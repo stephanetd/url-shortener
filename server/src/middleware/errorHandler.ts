@@ -20,7 +20,7 @@ export function errorHandler(
   }
 
   let statusCode = 500;
-  let message = 'Database Operation fails';
+  let message = 'Database Operation failed';
   let name = 'Internal Server Error';
 
   if (err instanceof ValidationError) {
@@ -53,11 +53,11 @@ export function errorHandler(
 
     if (err.type === 'entity.too.large') {
       statusCode = 413;
-      message = 'Payload Too Large';
+      message = 'Payload Too Large (exceeds 10 KB)';
 
     } else if (err.type === 'entity.parse.failed') {
       statusCode = 400;
-      message = 'Invalid JSON body';
+      message = 'Invalid / Malformed JSON body';
     }
   }
 

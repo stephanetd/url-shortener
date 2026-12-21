@@ -1,4 +1,6 @@
 import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
 import { errorHandler } from './middleware/errorHandler.js';
 import mongoose from 'mongoose';
 import urlRouter from './route/url.route.js';
@@ -6,7 +8,14 @@ import redirectRouter from './route/redirect.route.js'
 
 const app = express();
 
-app.disable('x-powered-by');
+app.use(helmet());
+
+app.use('/api/urls', cors({
+    origin: [`${process.env.CLIENT_ORIGIN}`, "http://localhost:5173"],
+    methods: ['POST', 'GET'],
+    allowedHeaders: ['Content-type']
+    })
+);
 
 app.use(express.json({ limit: '10kb' }));
 
