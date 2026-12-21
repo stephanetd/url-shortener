@@ -1,3 +1,12 @@
+# Mac
+._*
+
+# Env
+.env
+.env.*
+!.env.example
+.DS_Store
+
 # Logs
 logs
 *.log
