@@ -6,16 +6,18 @@ import {
   inject,
 } from 'vitest';
 
-// Retrieve and inject the temporary database URI.
-process.env.MONGODB_URI = inject('mongoUri');
-
-// Import application configuration only after injection.
-const {
+import {
   connectDatabase,
   disconnectDatabase,
-} = await import('../src/config/database.js');
+} from '../src/config/database.js';
+import { env } from '../src/config/env.js';
 
 beforeAll(async () => {
+  if (env.NODE_ENV !== 'test' || 
+      env.MONGODB_URI !== 'mongodb://127.0.0.1:27018/url_shortener_test'
+      ) {
+        throw new Error("Unsafe test database configuration");
+      }
   await connectDatabase();
 
   // Ensure Mongoose model initialization has completed.

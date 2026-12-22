@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from 'react';
 import './App.css';
 
-const API_URL = import.meta.env.VITE_API_URL;
+
 
 function App() {
   /** Submit Form functions */
@@ -13,11 +13,12 @@ function App() {
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault(); // prevents a page reload
-
+    const API_URL = import.meta.env.VITE_API_URL;
     setError('');
     setShortUrl('');
     setLoading(true);
     setCopied(false);
+    console.log(`${API_URL}/api/urls`);
 
     try {
       const response = await fetch(`${API_URL}/api/urls`, {
