@@ -1,8 +1,7 @@
 import app from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/database.js';
 import { Url } from './models/url.model.js';
-
-const PORT = Number(process.env.PORT ?? 3000);
+import {env} from './config/env.js'
 
 async function start(): Promise<void> {
   await connectDatabase();
@@ -10,8 +9,8 @@ async function start(): Promise<void> {
   await Url.init();
   console.log('URL model initialized');  
 
-  const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server listening on port ${PORT}`);
+  const server = app.listen(env.PORT, '0.0.0.0', () => {
+    console.log(`Server listening on port ${env.PORT}`);
   });
 
   server.on('error', (error) => {

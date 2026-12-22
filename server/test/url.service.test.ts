@@ -3,9 +3,8 @@ import assert from "node:assert/strict";
 
 import { Url } from "../src/models/url.model.js";
 import { createShortUrl } from "../src/services/url.service.js";
-import { setupTestDatabase } from "./helpers/database.js";
 
-setupTestDatabase();
+
 
 describe("URL service — collision handling", () => {
   it("should retry when a short code already exists", async () => {

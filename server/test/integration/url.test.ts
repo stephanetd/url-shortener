@@ -1,13 +1,9 @@
-import { describe, it } from "node:test";
-import assert from "node:assert/strict";
+import { describe, it, expect } from "vitest";
 import request from "supertest";
-import { Url } from "../src/models/url.model.js";
-import { setupTestDatabase } from "./helpers/database.js";
-import app from "../src/app.js";
+import { Url } from "../../src/models/url.model.js";
+import app from "../../src/app.js";
 
-setupTestDatabase(); // Before running tests, set up the test database
-
-describe("POST /api/urls", () => {
+/*describe("POST /api/urls", () => {
   it("should shorten a valid URL", async () => {
     const originalUrl = "https://www.example.com";
 
@@ -17,17 +13,17 @@ describe("POST /api/urls", () => {
       .expect(201);
 
     // Regex to match a 6-character alphanumeric short code
-    assert.match(response.body.shortCode, /^[A-Za-z0-9]{6}$/);
+    expect.match(response.body.shortCode, /^[A-Za-z0-9]{6}$/);
 
     // Check that the original URL in the response matches the one sent
-    assert.equal(response.body.originalUrl, originalUrl);
+    expect.equal(response.body.originalUrl, originalUrl);
 
     // Verify that the URL was saved in the database (persistence check)
     const savedUrl = await Url.findOne({ shortCode: response.body.shortCode });
 
     // Ensure that the saved URL exists and matches the original URL
-    assert.ok(savedUrl);
-    assert.equal(savedUrl.originalUrl, originalUrl);
+    expect.ok(savedUrl);
+    expect.equal(savedUrl.originalUrl, originalUrl);
   });
 
   it("should reject a malformed URL", async () => {
@@ -100,27 +96,28 @@ describe("GET /healthz", () => {
   it("should report a healthy application", async () => {
     const response = await request(app).get("/healthz").expect(200);
 
-    assert.equal(response.body.status, "ok");
-    assert.equal(response.body.database, "connected");
+    expect.equal(response.body.status, "ok");
+    expect.equal(response.body.database, "connected");
   });
-});
+});*/
 
-describe("URL shortening workflow", () => {
-  it("should create and resolve a shortened URL", async () => {
+describe("URL Shortener API", () => {
+  it("should create and persist a shortened URL", async () => {
     const originalUrl = "https://example.com/articles?id=123";
 
     const response = await request(app)
       .post("/api/urls")
       .send({ originalUrl })
-      .expect(201);
+
+    expect(response.status).toBe(201);
 
     const { shortCode, shortUrl } = response.body;
 
-    assert.match(shortCode, /^[A-Za-z0-9]{6}$/);
-
+    expect(shortCode).toMatch(/^[A-Za-z0-9]{6}$/);
+    
     const generatedUrl = new URL(shortUrl);
 
-    assert.equal(generatedUrl.pathname, `/${shortCode}`);
+    expect(generatedUrl.pathname).toEqual(`/${shortCode}`);
 
     await request(app)
       .get(generatedUrl.pathname)

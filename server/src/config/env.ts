@@ -1,10 +1,20 @@
-const configuredBaseUrl =
-  process.env.NODE_ENV === "production"
-    ? process.env.PUBLIC_BASE_URL
-    : "http://localhost:3000";
+import { z } from 'zod';
 
-if (!configuredBaseUrl) {
-  throw new Error("ERROR! PUBLIC_BASE_URL (dev or prod env) is required!");
-}
+/**Centralized environment variable configuration & validation */
+const envSchema = z.object({
+  NODE_ENV: z.enum([
+    'development',
+    'test',
+    'production',
+  ]),
 
-export const publicBaseUrl = new URL(configuredBaseUrl);
+  PORT: z.coerce.number().int().min(1).max(65535),
+  MONGODB_URI: z.string().regex(/^mongodb(\+srv)?:\/\//),
+  DB_NAME: z.string(),
+  BASE_URL: z.url(),
+  CLIENT_ORIGIN: z.url()
+});
+
+export const env = Object.freeze(
+    envSchema.parse(process.env)
+)

@@ -5,18 +5,14 @@ import { errorHandler } from './middleware/errorHandler.js';
 import mongoose from 'mongoose';
 import urlRouter from './route/url.route.js';
 import redirectRouter from './route/redirect.route.js'
+import { env } from './config/env.js'
 
 const app = express();
-const clientOrigin = process.env.CLIENT_ORIGIN;
-
-if (!clientOrigin) {
-  throw new Error('CLIENT_ORIGIN is required');
-}
 
 app.use(helmet());
 
 app.use('/api/urls', cors({
-    origin: [clientOrigin, "http://localhost:5173"],
+    origin: [env.CLIENT_ORIGIN],
     methods: ['POST'],
     allowedHeaders: ['Content-type']
     })

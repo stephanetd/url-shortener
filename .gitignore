@@ -1,7 +1,7 @@
 # Mac
 ._*
 
-# Env
+# dotenv environment variables
 .env
 .env.*
 !.env.example
@@ -49,6 +49,8 @@ build/Release
 # Dependency directories
 node_modules/
 jspm_packages/
+dist/
+coverage/
 
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
@@ -73,11 +75,6 @@ web_modules/
 
 # Yarn Integrity file
 .yarn-integrity
-
-# dotenv environment variable files
-.env
-.env.*
-!.env.example
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
