@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import * as urlService from "../services/url.service.js";
-import { publicBaseUrl } from "../config/env.js";
+import { env } from "../config/env.js";
 import { NotFoundError } from "../errors/NotFoundError.js";
 import { isValidUrl } from "../validators/url.validator.js";
 import { ValidationError } from "../errors/ValidationError.js";
@@ -20,7 +20,7 @@ export async function createUrl(
   res.status(201).json({
     originalUrl: url.originalUrl,
     shortCode: url.shortCode,
-    shortUrl: new URL(`/${url.shortCode}`, publicBaseUrl).href,
+    shortUrl: new URL(`/${url.shortCode}`, env.PUBLIC_BASE_URL).href,
   });
 }
 

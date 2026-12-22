@@ -8,16 +8,16 @@ export default defineConfig({
       {
         test: {
           name: 'unit',
-          include: ['tests/unit/**/*.test.ts'],
+          include: ['test/unit/**/*.test.ts'],
         },
       },
       {
         test: {
           name: 'integration',
-          include: ['tests/integration/**/*.test.ts'],
+          include: ['test/integration/**/*.test.ts'],
 
-          globalSetup: ['./tests/global-setup.ts'],
-          setupFiles: ['./tests/setup.ts'],
+          globalSetup: ['./test/global-setup.ts'],
+          setupFiles: ['./test/setup.ts'],
 
           fileParallelism: false,
 

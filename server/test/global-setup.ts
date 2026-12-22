@@ -14,11 +14,14 @@ export default async function setup({
     throw new Error('Expected test environment');
   }
 
-  const mongoServer = await MongoMemoryServer.create();
-
-  const mongoUri = mongoServer.getUri('url_shortener_test');
-
-  provide('mongoUri', mongoUri);
+  const mongoServer = await MongoMemoryServer.create({
+    instance: {
+      ip: '127.0.0.1',
+      port: 27018,
+      portGeneration: false,
+      dbName: 'url_shortener_test'
+    }
+  });
 
   return async function teardown(): Promise<void> {
     await mongoServer.stop();

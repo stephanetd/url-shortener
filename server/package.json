@@ -9,11 +9,9 @@
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.test.json",
 
-    "test": "node --env-file=.env.test --run test:runner",
-    "test:runner": "vitest run",
-    "test:unit": "vitest run --project unit",
-    "test:integration": "node --env-file=.env.test --run test:integration:runner",
-    "test:integration:runner": "vitest run --project integration",
+    "test": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs run",
+    "test:unit": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs run --project unit",
+    "test:integration": "node --env-file=.env.test ./node_modules/vitest/vitest.mjs run --project integration",
 
     "db:up": "docker compose up -d --wait mongo-dev",
     "db:down": "docker compose stop mongo-dev",
