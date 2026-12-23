@@ -1,7 +1,7 @@
 import {it, describe, expect} from 'vitest';
-import { createShortUrl, getOriginalUrl } from '../../src/services/url.service';
+import { createShortUrl, getOriginalUrl } from '../../src/services/url.service.js';
 
-import { Url } from '../../src/models/url.model';
+import { Url } from '../../src/models/url.model.js';
 
 describe("URL Service integration", () => {
     describe("createShortUrl()", () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { generateShortCode } from "../../src/utils/generateShortCode";
+import { generateShortCode } from "../../src/utils/generateShortCode.js";
 
 describe("generateShortCode Unit tests", () => {
     it('should generate a string', () => {

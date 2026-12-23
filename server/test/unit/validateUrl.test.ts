@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest';
-import { isValidUrl } from '../../src/validators/url.validator';
+import { isValidUrl } from '../../src/validators/url.validator.js';
 
 describe("isValidUrl unit tests", () => {
     describe('valid URLs', () => {

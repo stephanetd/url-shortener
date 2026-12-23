@@ -1,8 +1,8 @@
 import { it, describe, expect } from 'vitest';
 import request from 'supertest';
-import { Url } from '../../src/models/url.model';
-import app from '../../src/app';
-import { env } from '../../src/config/env';
+import { Url } from '../../src/models/url.model.js';
+import app from '../../src/app.js';
+import { env } from '../../src/config/env.js';
 
 
 describe("URL API Integration", () => {
@@ -28,11 +28,24 @@ describe("URL API Integration", () => {
 
       expect(response.body.shortUrl).toBe(`${env.PUBLIC_BASE_URL}/${response.body.shortCode}`);
     });
-  });
 
+    it('should persist the URL in the database', async () => {
+      const originalUrl = 'https://www.databasetest.org';
 
-  describe("Invalid or missing URL return 400 Bad Request", () => {
-    it("should reject a malformed URL", async () => {
+      const response = await request(app)
+        .post('/api/urls')
+        .send({ originalUrl });
+
+      expect(response.status).toBe(201);
+
+      const savedUrl = await Url.findOne({
+        shortCode: response.body.shortCode,
+      });
+
+      expect(savedUrl).not.toBeNull();
+      expect(savedUrl?.originalUrl).toBe(originalUrl);
+    });
+    it("should reject a invalid URL", async () => {
         // Send a POST request with an invalid URL and expect a 400 Bad Request response
         const response = await request(app)
           .post("/api/urls")
@@ -79,10 +92,54 @@ describe("URL API Integration", () => {
 
       expect(response.status).toBe(413)
     });
-  
   });
 
+  describe("GET /:code", () => {
+    it("should redirect to the original URL", async () => {
+        const originalUrl = 'https://example.com';
 
+        await Url.create({
+          originalUrl,
+          shortCode: 'abc123',
+        });
 
+        await request(app)
+          .get('/abc123')
+          .redirects(0)
+          .expect(302)
+          .expect('Location', originalUrl);
+    });
+
+    it("should return 400 for a short code of invalid format", async () => {
+        await request(app)
+          .get('/unknown')
+          .expect(400);
+    });
+
+    it("should return 404 for non existing short code", async () => {
+        await request(app)
+          .get('/k0Lh7N')
+          .expect(404);
+    });
+    
+  });
+
+  describe("Complete URL lifecycle", () => {
+    it('should create a URL and redirect successfully', async () => {
+      const originalUrl = 'https://example.com';
+
+      const response = await request(app)
+        .post('/api/urls')
+        .send({ originalUrl });
+
+      expect(response.status).toBe(201);
+
+      await request(app)
+        .get(`/${response.body.shortCode}`)
+        .redirects(0)
+        .expect(302)
+        .expect('Location', originalUrl);
+    });
+  });
 
 });
