@@ -1,15 +1,6 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import type { TestProject } from 'vitest/node';
 
-declare module 'vitest' {
-  export interface ProvidedContext {
-    mongoUri: string;
-  }
-}
-
-export default async function setup({
-  provide,
-}: TestProject) {
+export default async function setup() {
   if (process.env.NODE_ENV !== 'test') {
     throw new Error('Expected test environment');
   }

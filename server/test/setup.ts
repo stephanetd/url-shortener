@@ -3,7 +3,6 @@ import {
   beforeAll,
   afterEach,
   afterAll,
-  inject,
 } from 'vitest';
 
 import {

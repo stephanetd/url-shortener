@@ -8,12 +8,10 @@ export async function connectDatabase(): Promise<void> {
       dbName: "url-shortener-db"
     });
   } else {
-    console.log("Connection to mongo-dev local container...");
     await mongoose.connect(env.MONGODB_URI);
   }
 }
 
 export async function disconnectDatabase(): Promise<void> {
-  console.log("Disconnection from MongoDB...");
   await mongoose.disconnect();
 }

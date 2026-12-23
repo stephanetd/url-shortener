@@ -14,7 +14,7 @@ const envSchema = z.object({
   CLIENT_ORIGIN: z.url()
 });
 
-/* For debug purposes
+/*For debug purposes
 console.log({
   cwd: process.cwd(),
   NODE_ENV: process.env.NODE_ENV,
@@ -23,6 +23,7 @@ console.log({
   PUBLIC_BASE_URL: process.env.PUBLIC_BASE_URL,
   CLIENT_ORIGIN: process.env.CLIENT_ORIGIN,
 });*/
+
 export const env = Object.freeze(
     envSchema.parse(process.env)
 );
